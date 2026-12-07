@@ -1,0 +1,56 @@
+.health-centre-container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.health-centre-title {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.health-centre-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 equal-width columns */
+    gap: 20px;
+    padding: 0 10px; /* Optional padding for spacing */
+}
+
+.health-centre-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* Ensure equal height */
+}
+
+.health-centre-card h3 {
+    margin: 0;
+    font-size: 20px;
+    color: #007bff;
+}
+
+.health-centre-card p {
+    margin: 10px 0;
+    color: #010101;
+}
+
+.health-centre-book-btn {
+    background-color: #00A6A6;
+    color: white;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: auto; /* Push the button to the bottom of the card */
+}
+
+.health-centre-book-btn:hover {
+    background-color: #00A6A6;
+}

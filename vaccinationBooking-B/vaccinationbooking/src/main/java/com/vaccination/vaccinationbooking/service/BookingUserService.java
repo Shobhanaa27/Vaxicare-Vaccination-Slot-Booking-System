@@ -1,0 +1,65 @@
+package com.vaccination.vaccinationbooking.service;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.stereotype.*;
+
+import com.vaccination.vaccinationbooking.bean.BookingUser;
+import com.vaccination.vaccinationbooking.dao.BookingUserRepository;
+
+
+
+
+@Service
+public class BookingUserService implements UserDetailsService {
+    @Autowired
+	private BookingUserRepository repository;
+	
+	private String userId,category,email;
+	
+	private void save(BookingUser user) {
+		repository.save(user);
+	}
+   
+
+    @Override
+	public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+	    BookingUser user = repository.findById(username)
+	            .orElseThrow(() -> new UsernameNotFoundException("User not found: " + username));
+
+	    this.userId = user.getUsername();
+	    this.category = user.getCategory();
+	    this.email = user.getEmail();
+	    return user;
+	}
+
+
+	public String getUserId() {
+	    return userId;
+	}
+
+
+	public void setUserId(String userId) {
+		this.userId = userId;
+	}
+
+	public String getCategory() {
+		return category;
+	}
+
+	public void setCategory(String category) {
+		this.category = category;
+	}
+
+	public String getEmail() {
+		return email;
+	}
+
+	public void setEmail(String email) {
+		this.email = email;
+	}
+	
+    
+}
